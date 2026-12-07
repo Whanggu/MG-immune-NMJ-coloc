@@ -1,0 +1,142 @@
+[
+ {
+  "lead": "rs2476601",
+  "chrom": "1",
+  "pos": 113834946,
+  "p": 2.767e-31,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 112834946,
+  "end": 114834946
+ },
+ {
+  "lead": "rs7239261",
+  "chrom": "18",
+  "pos": 62337813,
+  "p": 3.981e-20,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 61337813,
+  "end": 63337813
+ },
+ {
+  "lead": "rs4409785",
+  "chrom": "11",
+  "pos": 95578258,
+  "p": 2.73e-11,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 94578258,
+  "end": 96578258
+ },
+ {
+  "lead": "rs12946510",
+  "chrom": "17",
+  "pos": 39756124,
+  "p": 7.606e-11,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 38756124,
+  "end": 40756124
+ },
+ {
+  "lead": "rs6861227",
+  "chrom": "5",
+  "pos": 151067567,
+  "p": 1.053e-09,
+  "gwas": "EOMG",
+  "mhc": false,
+  "beg": 150067567,
+  "end": 152067567
+ },
+ {
+  "lead": "rs215918",
+  "chrom": "6",
+  "pos": 84804065,
+  "p": 3.423e-08,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 83804065,
+  "end": 85804065
+ },
+ {
+  "lead": "rs7596255",
+  "chrom": "2",
+  "pos": 39152785,
+  "p": 3.87e-08,
+  "gwas": "EOMG",
+  "mhc": false,
+  "beg": 38152785,
+  "end": 40152785
+ },
+ {
+  "lead": "rs7157095",
+  "chrom": "14",
+  "pos": 98346510,
+  "p": 3.924e-08,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 97346510,
+  "end": 99346510
+ },
+ {
+  "lead": "rs9981640",
+  "chrom": "21",
+  "pos": 42011721,
+  "p": 4.4e-08,
+  "gwas": "MG",
+  "mhc": false,
+  "beg": 41011721,
+  "end": 43011721
+ },
+ {
+  "lead": "rs6433501",
+  "chrom": "2",
+  "pos": 174751939,
+  "p": null,
+  "gwas": "a priori (CHRNA1)",
+  "mhc": false,
+  "beg": 173751939,
+  "end": 175751939
+ },
+ {
+  "lead": "rs231779",
+  "chrom": "2",
+  "pos": 203869764,
+  "p": null,
+  "gwas": "a priori (CTLA4)",
+  "mhc": false,
+  "beg": 202869764,
+  "end": 204869764
+ },
+ {
+  "lead": "rs4766578",
+  "chrom": "12",
+  "pos": 111466567,
+  "p": null,
+  "gwas": "a priori (ATXN2)",
+  "mhc": false,
+  "beg": 110466567,
+  "end": 112466567
+ },
+ {
+  "lead": "rs2301436",
+  "chrom": "6",
+  "pos": 167024500,
+  "p": null,
+  "gwas": "a priori (RNASET2)",
+  "mhc": false,
+  "beg": 166024500,
+  "end": 168024500
+ },
+ {
+  "lead": "CHRNB1",
+  "chrom": "17",
+  "pos": 7445061,
+  "p": null,
+  "gwas": "a priori (CHRNB1)",
+  "mhc": false,
+  "beg": 6445061,
+  "end": 8445061
+ }
+]
