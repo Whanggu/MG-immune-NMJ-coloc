@@ -1,0 +1,4 @@
+Variant,"Position (chr2, GRCh38)",P MG (Braun),P AChR+ MG (Chia),r2 with rs6433501,r2 with rs16862847,r2 with rs35274388
+rs6433501 (MG lead),174751939,3.54e-07,6.929e-06,1.0,0.929,0.272
+"rs16862847 (promoter, Giraud 2007)",174764872,2.097e-06,5.82e-06,0.929,1.0,0.309
+rs35274388 (Garai 2025),174764492,1.1e-06,3.072e-08,0.272,0.309,1.0

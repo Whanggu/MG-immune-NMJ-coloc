@@ -43,3 +43,9 @@ MG_CACHE=.cache/mg Rscript scripts/susie_mg.R
 ## License
 
 MIT (code). Input data remain under the terms of their original providers.
+
+## Revision (v1.1.0)
+
+- `scripts/revision_analyses.py`: exact prior sensitivity (p12 = 1e-6 to 5e-5), window sensitivity (±250 kb, ±500 kb, ±1 Mb), per-dataset power, EOMG vs LOMG heterogeneity, CHRNA1 promoter LD and cross-GWAS consistency.
+- `scripts/prep_susie.py MG_Chia2022` and `MG_SUSIE_TAG=_Chia2022 Rscript scripts/susie_mg.R`: SuSiE-coloc in the second GWAS; both runs also write credible-set diagnostics (size, lead, lead PIP, purity, convergence).
+- `results_r1/`: tables behind eTables 7–12 of the revised manuscript.

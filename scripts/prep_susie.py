@@ -1,11 +1,14 @@
-"""Write SuSiE-coloc inputs (summary stats + 1000G EUR genotypes) for the gene-cell pairs in the paper.
+"""Write SuSiE-coloc inputs (discovery GWAS, or with argument MG_Chia2022 the secondary GWAS) (summary stats + 1000G EUR genotypes) for the gene-cell pairs in the paper.
 
 Usage: MG_DATA=data MG_CACHE=.cache/mg python scripts/prep_susie.py
 Writes $MG_CACHE/susie/<pair>.csv (snp, b1, v1, b2, v2), <pair>_geno.csv (dosage, SNP x 503) and index.csv,
 read by susie_mg.R. Variants: +-500 kb around the window lead, allele-matched to 1000G, EUR MAF >= 0.01.
 """
 import os, numpy as np, pandas as pd
+import sys
 exec(open(os.path.join(os.path.dirname(__file__), "mg_core.py")).read())
+GW = sys.argv[1] if len(sys.argv) > 1 else "MG"
+NG["MG_Chia2022"] = (1873, 36370)
 
 PAIRS = [  # (window lead, gene symbol, eQTL dataset)
     ("rs4409785", "SESN3", "OneK1K_CD4_TCM"), ("rs12946510", "ORMDL3", "OneK1K_CD8_TEM"),
@@ -14,15 +17,19 @@ PAIRS = [  # (window lead, gene symbol, eQTL dataset)
     ("CHRNB1", "CHRNB1", "GTEx_muscle"), ("rs4766578", "MAPKAPK5-AS1", "Schmiedel_Th17_memory"),
     ("rs231779", "NBEAL1", "OneK1K_NK"), ("rs6433501", "CHRNA1", "GTEx_muscle"),
     ("rs2476601", "MAGI3", "OneK1K_CD4_TCM"), ("rs6861227", "TNIP1", "GTEx_blood")]
+if GW == "MG_Chia2022":  # pairs carried into the secondary GWAS (revision)
+    PAIRS = [("rs4409785", "SESN3", "OneK1K_CD4_TCM"), ("CHRNB1", "CHRNB1", "GTEx_muscle"), ("rs12946510", "IKZF3", "GTEx_blood"),
+             ("rs12946510", "IKZF3", "Schmiedel_Treg_naive"), ("rs12946510", "ORMDL3", "OneK1K_B_naive"), ("rs6433501", "CHRNA1", "GTEx_muscle")]
 LDKEY = {"rs2301436": "RNASET2", "rs4766578": "ATXN2", "rs231779": "CTLA4", "rs6433501": "CHRNA1"}  # LD file names; others use the lead
 N_EQTL = {"GTEx_muscle": 706, "GTEx_blood": 670, "OneK1K_CD4_TCM": 954, "OneK1K_CD8_TEM": 946,
-          "OneK1K_cDC2": 869, "OneK1K_NK": 951, "Schmiedel_Th17_memory": 89}
-ncase, nctrl = NG["MG"]
+          "OneK1K_cDC2": 869, "OneK1K_NK": 951, "Schmiedel_Th17_memory": 89,
+          "Schmiedel_Treg_naive": 89, "OneK1K_B_naive": 876}
+ncase, nctrl = NG[GW]
 N1 = 4 / (1 / ncase + 1 / nctrl); S1 = ncase / (ncase + nctrl)      # effective N, case fraction
 sym = pd.read_csv(U + "gene_symbols.tsv", sep="\t").set_index("gene")["gene_id"]
 win = {w["lead"]: w for w in WIN}
-out = os.path.join(C, "susie"); os.makedirs(out, exist_ok=True)
-g = load_gwas("MG"); idx = []
+out = os.path.join(C, "susie" if GW == "MG" else f"susie_{GW}"); os.makedirs(out, exist_ok=True)
+g = load_gwas(GW); idx = []
 for lead, gene, ds in PAIRS:
     w = win[lead]; c = w["pos"]
     E = load_eqtl(ds); E = E[(E.locus == lead) & (E.molecular_trait_id == sym[gene])]

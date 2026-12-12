@@ -1,0 +1,9 @@
+GWAS,p12,Gene-dataset pairs PP.H4>0.8,Loci,Loci colocalizing
+MG overall (Braun),1e-06,13,2,"17q12, 11q21"
+AChR+ MG (Chia),1e-06,16,3,"CHRNB1*, 17q12, 11q21"
+MG overall (Braun),5e-06,27,5,"ATXN2*, CHRNB1*, RNASET2*, 17q12, 11q21"
+AChR+ MG (Chia),5e-06,20,3,"CHRNB1*, 17q12, 11q21"
+MG overall (Braun),1e-05,56,6,"ATXN2*, CHRNB1*, CTLA4*, RNASET2*, 17q12, 11q21"
+AChR+ MG (Chia),1e-05,34,5,"ATXN2*, CHRNB1*, 17q12, 11q21, TNFRSF11A"
+MG overall (Braun),5e-05,110,10,"ATXN2*, CHRNB1*, CTLA4*, RNASET2*, 17q12, PTPN22, 11q21, TNIP1, TNFRSF11A, 21q22"
+AChR+ MG (Chia),5e-05,92,9,"ATXN2*, CHRNA1*, CHRNB1*, RNASET2*, 17q12, PTPN22, 11q21, TNFRSF11A, 2p22"
